@@ -120,35 +120,51 @@ function Hero() {
     transform: inView ? "none" : "translateY(28px)",
     transition: `opacity 0.7s ease ${d}s, transform 0.7s ease ${d}s`,
   });
+  
   return (
-    <section id="about" ref={ref} style={{ minHeight: "100vh", position: "relative", overflow: "hidden", display: "flex", alignItems: "center" }}>
+    <section 
+      id="about" 
+      ref={ref} 
+      style={{ 
+        minHeight: "100vh", 
+        position: "relative", 
+        overflow: "hidden", 
+        display: "flex", 
+        alignItems: "center",
+        width: "100%",
+      }}
+    >
       <div style={{ position: "absolute", inset: 0, backgroundImage: "linear-gradient(rgba(56,189,248,0.034) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,0.034) 1px,transparent 1px)", backgroundSize: "64px 64px", pointerEvents: "none" }} />
       <div style={{ position: "absolute", top: "15%", right: "5%", width: 520, height: 520, borderRadius: "50%", background: "radial-gradient(circle,rgba(56,189,248,0.07) 0%,transparent 68%)", pointerEvents: "none" }} />
 
       <Container style={{ paddingTop: 72, paddingBottom: 72, position: "relative", zIndex: 1, width: "100%" }}>
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 160px", alignItems: "center", gap: 48 }}>
+        {/* Changed to block on mobile, grid on desktop */}
+        <div style={{ 
+          display: "flex",
+          flexDirection: "column",
+          gap: 48,
+        }}>
           <div>
             <div style={{ ...a(0.1), fontFamily: "'Space Mono',monospace", color: "#38BDF8", fontSize: 11, letterSpacing: 4, textTransform: "uppercase", marginBottom: 20 }}>
               &lt; Software Engineer /&gt;
             </div>
-            <h1 style={{ ...a(0.25), fontFamily: "'Sora',sans-serif", fontSize: "clamp(2.6rem,5.5vw,5rem)", fontWeight: 800, lineHeight: 1.06, margin: "0 0 1.4rem", color: "#fff", letterSpacing: -2 }}>
+            <h1 style={{ ...a(0.25), fontFamily: "'Sora',sans-serif", fontSize: "clamp(2rem,5.5vw,5rem)", fontWeight: 800, lineHeight: 1.06, margin: "0 0 1.4rem", color: "#fff", letterSpacing: -2 }}>
               Jineesh R<br />
-              {/* <span style={{ WebkitTextStroke: "2px #38BDF8", color: "transparent" }}>Ramachandran</span> */}
             </h1>
             <p
               style={{
                 ...a(0.4),
                 fontFamily: "'Sora',sans-serif",
-                fontSize: "clamp(0.92rem,1.3vw,1rem)",
+                fontSize: "clamp(0.85rem,1.3vw,1rem)",
                 color: "rgba(255,255,255,0.52)",
                 lineHeight: 1.82,
-                maxWidth: 510,
+                maxWidth: "100%",
                 margin: "0 0 2.4rem",
               }}
             >
               Engineer with <span style={{ color: "#38BDF8" }}>3+ years</span> of hands-on experience building and shipping
               scalable applications using Flutter, Spring Boot, React.js, and Laravel. From idea to launch,
-              I’ve worked across the full development cycle — including deploying apps to the App Store and Google Play.
+              I've worked across the full development cycle — including deploying apps to the App Store and Google Play.
             </p>
             <div style={{ ...a(0.52), display: "flex", gap: 12, flexWrap: "wrap" }}>
               <a href="mailto:jineeshr007@gmail.com"
@@ -174,8 +190,20 @@ function Hero() {
               ))}
             </div>
           </div>
-          {/* decorative right strip */}
-          <div className="hero-right" style={{ display: "flex", flexDirection: "column", gap: 9, opacity: 0.3, userSelect: "none" }}>
+          
+          {/* Right strip - hidden on mobile, shown on desktop with media query */}
+          <div 
+            className="hero-right" 
+            style={{ 
+              display: "flex", 
+              flexDirection: "row",  // Changed to row for mobile
+              flexWrap: "wrap",       // Allow wrapping
+              gap: 9, 
+              opacity: 0.3, 
+              userSelect: "none",
+              justifyContent: "center"
+            }}
+          >
             {["Flutter", "React", "Spring Boot", "Laravel", "Node.js", "MySQL", "Firebase", "iOS", "Android"].map(t => (
               <span key={t} style={{ fontFamily: "'Space Mono',monospace", fontSize: 9, letterSpacing: 2, color: "#38BDF8", padding: "4px 9px", border: "1px solid rgba(56,189,248,0.3)", borderRadius: 2, whiteSpace: "nowrap" }}>{t}</span>
             ))}

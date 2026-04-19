@@ -182,3 +182,23 @@
     border-right-color: var(--border);
   }
 }
+
+
+/* Add this to your global CSS file */
+@media (min-width: 769px) {
+  .hero-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 160px !important;
+    gap: 48px !important;
+  }
+  
+  .hero-right {
+    flex-direction: column !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-right {
+    display: none !important;
+  }
+}
